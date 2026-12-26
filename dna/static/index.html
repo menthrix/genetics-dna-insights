@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Personal DNA Intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span><span>Personal DNA<strong>Intelligence</strong></span></div>
+    <nav aria-label="Workspace">
+      <button data-view="overview" aria-current="page">Overview</button>
+      <button data-view="ask">Ask My DNA</button>
+      <button data-view="variants">Variant Explorer</button>
+      <button data-view="insights">Genetic Insights</button>
+      <button data-view="evidence">Evidence Explorer</button>
+      <button data-view="research">Research Discovery</button>
+      <button data-view="system">System Monitor</button>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button></div>
+    <div class="sidebar-footer"><span id="mode" class="pill">Connecting</span><a class="side-link" href="/login">Passkeys</a><button id="lock" class="secondary side-lock" type="button">Lock</button></div>
+  </aside>
+  <main id="main">
+    <header class="top">
+      <div>
+        <h1 id="page-title" tabindex="-1">Overview</h1>
+        <p id="page-subtitle">Import quality, measured markers, and reference status.</p>
+      </div>
+      <div class="top-actions">
+        <label class="profile-pick" id="profile-pick" hidden>Profile<select id="profile"></select></label>
+        <button id="refresh" class="secondary">Refresh</button>
+      </div>
+    </header>
+    <p id="error" class="notice error" role="alert" hidden></p>
+    <section id="overview" class="view">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      <div class="columns quality-row">
+        <section class="panel">
+          <div class="panel-head"><h2>Call quality</h2><span id="quality-total" class="muted-num"></span></div>
+          <p>How every row in your file was classified at import.</p>
+          <div id="quality-bar" class="segments" role="img"></div>
+          <ul id="quality-legend" class="legend"></ul>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Data checks</h2><span id="checks-summary" class="muted-num"></span></div>
+          <p>What the numbers on this page can and cannot support.</p>
+          <ul id="checks" class="checks"></ul>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h2>Chromosome coverage</h2>
+          <span class="legend inline"><span><i class="swatch usable"></i>Usable</span><span><i class="swatch held"></i>Held back</span></span></div>
+        <p>Rows per chromosome in your file. Held-back rows are missing, indel or uncertain-copy calls.</p>
+        <div id="coverage" class="columns-chart"></div>
+      </section>
+      <div class="columns">
+        <section class="panel">
+          <h2>Reference releases</h2>
+          <p>Public datasets installed in the local snapshot.</p>
+          <div id="releases"></div>
+        </section>
+        <section class="panel">
+          <h2>Genotype file</h2>
+          <p id="import-description">Choose a consumer SNP export.</p>
+          <form id="import-form" class="stack" hidden>
+            <label>DNA file<input type="file" id="file" accept=".csv,.tsv,.txt,.zip" required></label>
+            <div class="pair">
+              <label>Assembly, if independently known<select id="build">
+                <option value="">From header</option><option>GRCh37</option><option>GRCh38</option>
+              </select></label>
+              <label>Strand, if independently known<select id="strand">
+                <option value="">From header</option><option value="forward">Forward</option><option value="reverse">Reverse</option>
+              </select></label>
+            </div>
+            <button type="submit">Import DNA</button>
+          </form>
+          <button id="load-demo" hidden>Load synthetic sample</button>
+          <div id="report"></div>
+          <button id="delete" class="danger" hidden>Delete local DNA and history</button>
+        </section>
+      </div>
+    </section>
+    <section id="ask" class="view" hidden>
+      <div class="columns chat">
+        <section class="panel">
+          <div id="conversation" aria-live="polite"></div>
+          <form id="question-form" class="stack">
+            <label for="question">Question</label>
+            <textarea id="question" maxlength="1000" rows="3" placeholder="What has been studied about caffeine metabolism?" required></textarea>
+            <div class="actions">
+              <label class="sr-only" for="language">Reply language</label>
+              <select id="language"><option value="en">English</option><option value="it">Italiano</option><option value="de">Deutsch</option></select>
+              <button type="submit">Ask</button>
+            </div>
+          </form>
+        </section>
+        <aside class="panel">
+          <h2>Suggested questions</h2><div id="suggestions" class="stack"></div>
+          <h2 class="section-gap">Recent questions</h2><div id="history" class="stack"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="variants" class="view" hidden>
+      <section class="panel">
+        <h2>Measured genotypes</h2>
+        <form id="variant-form" class="filters">
+          <label>rsID<input name="rsid" placeholder="rsID" maxlength="48"></label>
+          <label>Chromosome<input name="chrom" placeholder="1–22, X, Y, MT" maxlength="3"></label>
+          <label>Genotype<input name="genotype" placeholder="AG" maxlength="4"></label>
+          <label>Call status<select name="status"><option value="">All</option><option value="valid">Valid</option><option value="missing">Missing</option><option value="conflict">Conflicting</option><option value="indel">Indel</option></select></label>
+          <button type="submit">Filter calls</button>
+        </form>
+        <div id="variant-results"></div>
+        <div class="actions"><button id="prev" class="secondary" disabled>Previous</button><button id="next" class="secondary" disabled>Next</button></div>
+      </section>
+    </section>
+    <section id="insights" class="view" hidden>
+      <section class="panel">
+        <div id="topics" class="actions wrap" aria-label="Insight topics"></div>
+        <label class="insight-filter" for="insight-filter">
+          Show
+          <select id="insight-filter">
+            <option value="mine">My detected variants</option>
+            <option value="trusted">Trustworthy results only</option>
+            <option value="followup">Higher-reviewed matches</option>
+            <option value="reference">Public records (mostly not in your DNA)</option>
+          </select>
+        </label>
+        <div id="insight-results"></div>
+      </section>
+    </section>
+    <section id="evidence" class="view" hidden>
+      <section class="panel">
+        <h2>Reference records</h2>
+        <form id="evidence-form" class="filters">
+          <label>rsID<input name="rsid" maxlength="48"></label>
+          <label>Gene<input name="gene" maxlength="48"></label>
+          <label>Condition or trait<input name="trait" maxlength="100"></label>
+          <label>Classification<input name="classification" maxlength="100"></label>
+          <label>Source<select name="source" id="source"><option value="">All sources</option></select></label>
+          <button type="submit">Find evidence</button>
+        </form>
+        <div id="evidence-results"></div>
+      </section>
+    </section>
+    <section id="research" class="view" hidden>
+      <section class="panel"><h2>Changed evidence</h2><p>Compare the current reference snapshot with the previous release for matched markers.</p><div id="research-results"></div></section>
+    </section>
+    <section id="system" class="view" hidden>
+      <section class="panel"><h2>Resources and local inference</h2><div id="system-info"></div></section>
+    </section>
+    <p id="progress" role="status" class="floating" hidden></p>
+  </main>
+</body>
+</html>

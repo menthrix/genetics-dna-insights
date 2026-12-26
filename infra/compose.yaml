@@ -1,0 +1,71 @@
+name: personal-dna
+x-app: &app
+  image: personal-dna:local
+  build:
+    context: ..
+    args:
+      INSTALL_CLAMAV: ${DNA_CLAMAV:-0}
+  user: "${DNA_UID:?Set user ID}:${DNA_GID:?Set group ID}"
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: "none"
+
+services:
+  engine:
+    <<: *app
+    container_name: personal-dna-engine
+    network_mode: none
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 128
+    tmpfs:
+      - /tmp:size=192m,noexec,nosuid,nodev
+    ulimits:
+      core: 0
+    environment:
+      DNA_USE_OLLAMA: ${DNA_USE_OLLAMA:-0}
+      DNA_MODEL: ${DNA_MODEL:-}
+      DNA_QUANTIZATION: ${DNA_QUANTIZATION:-}
+      DNA_CONTEXT: ${DNA_CONTEXT:-4096}
+      DNA_CLAMAV: ${DNA_CLAMAV:-0}
+    volumes:
+      - type: bind
+        source: ${DNA_VAULT:?An encrypted vault directory is required}
+        target: /vault
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DNA_RUN:?A private local socket directory is required}
+        target: /run/dna
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DNA_REFERENCES:?Set the public snapshot directory}
+        target: /refs
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DNA_SIGNATURES:?Set the public ClamAV signatures directory}
+        target: /signatures
+        read_only: true
+        bind: {create_host_path: false}
+    command: ["python", "-m", "dna.server", "--vault", "/vault", "--references", "/refs", "--socket", "/run/dna/engine.sock"]
+
+  references:
+    <<: *app
+    profiles: [maintenance]
+    mem_limit: 8g
+    pids_limit: 64
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    volumes:
+      - type: bind
+        source: ${DNA_PUBLIC_INPUTS:?Set the public download directory}
+        target: /public
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${DNA_REFERENCES:?Set the public snapshot directory}
+        target: /refs
+        bind: {create_host_path: false}
+    entrypoint: ["python", "-m", "dna.refcli"]

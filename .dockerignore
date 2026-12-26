@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!dna/
+!dna/**
+dna/**/__pycache__

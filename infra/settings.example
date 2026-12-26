@@ -1,0 +1,12 @@
+DNA_UID=1000
+DNA_GID=1000
+DNA_VAULT=/mnt/dna-encrypted/vault
+DNA_RUN=/home/REPLACE/.local/run/personal-dna
+DNA_REFERENCES=/home/REPLACE/.local/share/personal-dna/references
+DNA_PUBLIC_INPUTS=/home/REPLACE/.local/share/personal-dna/public
+DNA_SIGNATURES=/home/REPLACE/.local/share/personal-dna/signatures
+DNA_USE_OLLAMA=0
+DNA_MODEL=
+DNA_QUANTIZATION=
+DNA_CONTEXT=4096
+DNA_CLAMAV=0

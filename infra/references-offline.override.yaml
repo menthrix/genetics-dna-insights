@@ -1,0 +1,3 @@
+services:
+  references:
+    network_mode: none

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sign in · Personal DNA Intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-sheet">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span><span>Personal DNA<strong>Intelligence</strong></span></div>
+    <div class="language-switch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button></div>
+    <h1 id="login-title">Sign in</h1>
+    <p id="login-text">Checking…</p>
+    <div class="actions" id="login-actions"></div>
+    <p id="login-message" role="status"></p>
+    <section id="manage" hidden>
+      <h2>Your passkeys</h2>
+      <ul id="passkey-list" class="passkey-list"></ul>
+    </section>
+  </main>
+</body>
+</html>

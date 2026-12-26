@@ -1,0 +1,23 @@
+# Apply to the EXISTING Ollama Compose service after checking its current configuration.
+# Requires a current Docker Compose supporting !reset.
+services:
+  ollama:
+    network_mode: container:personal-dna-engine
+    networks: !reset []
+    ports: !reset []
+    links: !reset []
+    extra_hosts: !reset []
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ulimits:
+      core: 0
+    logging:
+      driver: "none"
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_DEBUG: "0"
+      OLLAMA_FLASH_ATTENTION: "0"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: 20m

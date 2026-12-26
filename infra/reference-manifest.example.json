@@ -1,0 +1,20 @@
+[
+  {
+    "id": "clinvar38",
+    "source": "ClinVar",
+    "format": "vcf",
+    "build": "GRCh38",
+    "minimum_profile": "Essential",
+    "version": "REPLACE_WITH_EXACT_RELEASE",
+    "release": "YYYY-MM-DD",
+    "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
+    "file": "clinvar.vcf.gz",
+    "sha256": "REPLACE_WITH_VERIFIED_SHA256",
+    "license": "REPLACE_WITH_RELEASE_USAGE_TERMS",
+    "purpose": "Germline ClinVar classification, review status and conflict fields for supported SNPs.",
+    "download_bytes": 1,
+    "expanded_bytes": 1,
+    "index_bytes": 1,
+    "peak_ram_bytes": 1
+  }
+]

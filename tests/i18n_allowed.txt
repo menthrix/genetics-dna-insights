@@ -1,0 +1,42 @@
+use strict
+What variants are present in my data?
+Which variants have evidence related to lactose digestion?
+What are the limits of my measured markers?
+Quali varianti sono presenti nei miei dati?
+Quali studi riguardano il metabolismo della caffeina?
+Quali varianti sono associate al lattosio?
+Quali marcatori sono stati misurati?
+Welche Varianten sind in meinen Daten vorhanden?
+Was ist über den Koffeinstoffwechsel bekannt?
+Welche Varianten wurden mit Laktose in Verbindung gebracht?
+Welche Marker wurden gemessen?
+card-section web-explain
+noopener noreferrer
+7 installed module7 not used
+Solid or better means several labs or experts checked what this variant does.7
+actions wrap
+badge muted
+badge verdict 7
+7 · 7 carry it
+badge common
+About 7 of people carry at least one copy
+two copies
+one copy
+, and about 7 have 7, like you.
+If you want certainty, a standard blood or lab test for this gene settles it
+ask your doctor for a G6PD enzyme test ("dosaggio G6PD").
+group-label ok
+, so it's the more common letter there
+7 of 7 (7), the letter the study linked to this trait.
+actions gwas-more
+trusted-tab active
+secondary trusted-tab
+nav button
+.web-explain select
+, last used 7
+ClinVar shows neither an expert panel nor a practice guideline for this classification.
+The submitted classifications are mixed or have reported conflicts.
+The file header did not independently declare the strand used for this match.
+The genome version was selected at import.
+The consumer call leaves chromosome copy count and dosage unresolved.
+The file and the reference use different genome versions.
