@@ -130,4 +130,4 @@ None of this would work without [ClinVar](https://www.ncbi.nlm.nih.gov/clinvar/)
 
 ## License
 
-Use it and change it for yourself as much as you like. Just don't re-upload it or pass it off as your own. If you want to share it, send people the link. The details are in the [license](LICENSE).
+Use it and change it for yourself and your family as much as you like. Commercial use isn't allowed, and neither is running it as a service for other people. Please don't re-upload it or pass it off as your own. If you want to share it, send people the link. The details are in the [license](LICENSE).

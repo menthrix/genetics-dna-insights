@@ -2,11 +2,10 @@ Personal DNA Intelligence License
 
 Copyright (c) 2026 menthrix. All rights reserved except as granted below.
 
-You may, free of charge:
+You may, free of charge and for noncommercial purposes only:
 
-1. download, install and run this software for yourself, your family or
-   your organisation;
-2. change it for your own use;
+1. download, install and run this software for yourself and your family;
+2. change it for your own noncommercial use;
 3. share a link to the original repository, and show screenshots of the
    software if you name the project and its author.
 
@@ -15,7 +14,15 @@ You may not, without written permission from the author:
 1. publish, re-upload, distribute or sell this software, or a changed version
    of it, in whole or in substantial part;
 2. present this software, or a changed version of it, as your own work;
-3. remove or change this license or the copyright notice.
+3. remove or change this license or the copyright notice;
+4. use this software, or a changed version of it, for any commercial purpose.
+   This includes using it in or for a business, in a paid product or service,
+   or to earn money in any other way;
+5. offer this software, or a changed version of it, to others as a service,
+   paid or free, for example a website or app where people send in their DNA
+   data to have it analysed.
+
+For commercial use, ask the author for written permission first.
 
 Forking the repository on GitHub, as GitHub's Terms of Service allow, is
 permitted if this license and the copyright notice stay in place. Forks made to
